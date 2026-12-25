@@ -59,7 +59,7 @@ jobs:
 
       - name: List installer
         shell: bash
-        run: ls -lh "dist/${{ matrix.bundle_dir }}/${{ matrix.installer }}"
+        run: ls -lh dist/${{ matrix.bundle_dir }}/${{ matrix.installer }}
 
       - name: Upload installer
         uses: actions/upload-artifact@v4
