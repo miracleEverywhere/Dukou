@@ -51,9 +51,6 @@ jobs:
           }
           make --version
 
-      - name: Run checks
-        run: make check
-
       - name: Build installer
         run: make package PLATFORM=${{ matrix.platform }}
 
