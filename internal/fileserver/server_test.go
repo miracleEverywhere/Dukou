@@ -482,7 +482,8 @@ func TestSymlinksCannotEscapeRoot(t *testing.T) {
 	if err := os.Symlink(outsideDir, filepath.Join(root, "leakdir")); err != nil {
 		t.Skipf("cannot create directory symlinks: %v", err)
 	}
-	if err := os.Symlink(filepath.Join(root, "inside.txt"), filepath.Join(root, "alias.txt")); err != nil {
+	// os.Root only follows relative symlinks whose targets stay in the root.
+	if err := os.Symlink("inside.txt", filepath.Join(root, "alias.txt")); err != nil {
 		t.Logf("cannot create internal symlink: %v", err)
 	}
 
