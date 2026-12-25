@@ -1,0 +1,16 @@
+# Build output and local development state
+/.mygo/
+/build/
+/dist/
+/artifacts/
+mygo_windows_*.syso
+__pycache__/
+*.pyc
+
+# Local-only runtime state
+*.tmp
+*.log
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

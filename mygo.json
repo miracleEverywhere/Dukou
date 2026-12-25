@@ -1,0 +1,22 @@
+{
+  "name": "Dukou",
+  "slug": "dukou",
+  "identifier": "app.dukou.fileserver",
+  "version": "1.2.0",
+  "copyright": "© 2026 Dukou",
+  "publisher": "Dukou",
+  "out": "dist",
+  "windows": {
+    "displayName": "渡口",
+    "installDirName": "Dukou"
+  },
+  "macos": {
+    "minimumSystemVersion": "13.0"
+  },
+  "linux": {
+    "webview": false,
+    "comment": "渡口 · 本地文件服务器",
+    "maintainer": "Dukou",
+    "categories": ["Utility", "FileTools"]
+  }
+}

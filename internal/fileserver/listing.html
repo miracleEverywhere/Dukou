@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#102d27">
+<title>{{.Title}} · 渡口</title>
+<link rel="icon" type="image/png" href="/.dukou/icon.png">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3eee3;
+  --bg-glow-a: rgba(239, 104, 65, .14);
+  --bg-glow-b: rgba(29, 111, 97, .12);
+  --card: #fcfaf5;
+  --soft: #f5f0e5;
+  --hover: #f7f1e6;
+  --text: #172822;
+  --muted: #6f7a72;
+  --faint: #9ba399;
+  --line: #e4ddcf;
+  --line-strong: #d5ccba;
+  --brand: #12352f;
+  --accent: #ea663f;
+  --lime: #d9f36a;
+  --mark-ink: #12352f;
+  --chip-bg: #e9f0df;
+  --chip-text: #35604d;
+  --shadow: 0 24px 64px rgba(41, 48, 36, .10), 0 2px 5px rgba(41, 48, 36, .04);
+  --focus: #ea663f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0c201c;
+    --bg-glow-a: rgba(234, 102, 63, .16);
+    --bg-glow-b: rgba(76, 156, 135, .14);
+    --card: #122c26;
+    --soft: #1a3831;
+    --hover: #193730;
+    --text: #f4efdf;
+    --muted: #a9b9af;
+    --faint: #81968c;
+    --line: #25443c;
+    --line-strong: #34574c;
+    --brand: #f4efdf;
+    --accent: #ff7d57;
+    --lime: #d9f36a;
+    --mark-ink: #102d27;
+    --chip-bg: #1b3b33;
+    --chip-text: #bdd8c5;
+    --shadow: 0 24px 64px rgba(0, 0, 0, .34);
+    --focus: #ff8a64;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(1000px 620px at 94% -12%, var(--bg-glow-a), transparent 62%),
+    radial-gradient(900px 560px at -10% 108%, var(--bg-glow-b), transparent 62%),
+    var(--bg);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.page { width: min(1120px, 100%); margin: 0 auto; padding: 30px clamp(18px, 4vw, 40px) 34px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; border-radius: 12px; }
+.brandmark { width: 40px; height: 40px; border-radius: 12px; display: block; object-fit: contain; flex: none; }
+.brandtext { display: flex; flex-direction: column; line-height: 1.08; }
+.brandtext strong { font-size: 22px; letter-spacing: .08em; font-weight: 800; color: var(--brand); }
+.brandtext span { margin-top: 5px; font-size: 9px; letter-spacing: .2em; font-weight: 700; color: var(--muted); }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; background: var(--chip-bg); color: var(--chip-text); font-size: 12px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
+.pulse { width: 7px; height: 7px; border-radius: 50%; background: #3e9b74; box-shadow: 0 0 0 4px rgba(62, 155, 116, .13); }
+.hero { padding: clamp(34px, 5.2vw, 56px) 2px 24px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 14px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.crumbs a { border-radius: 6px; transition: color .15s ease; }
+.crumbs a:hover { color: var(--accent); }
+.crumbs .sep { color: var(--faint); user-select: none; }
+.crumbs .current { color: var(--text); }
+.heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; }
+h1 { margin: 0; max-width: 850px; color: var(--brand); font-size: clamp(32px, 5.6vw, 58px); line-height: 1.12; letter-spacing: -.035em; font-weight: 800; overflow-wrap: anywhere; }
+.summary { margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 9px; color: var(--muted); font-size: 14px; }
+.summary strong { color: var(--text); font-weight: 700; }
+.dot { width: 3px; height: 3px; border-radius: 50%; background: var(--faint); }
+.up { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 9px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: color-mix(in srgb, var(--card) 70%, transparent); color: var(--text); font-size: 13px; font-weight: 700; transition: border-color .15s ease, color .15s ease, transform .15s ease; }
+.up:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+.up svg { width: 15px; height: 15px; transform: rotate(-90deg); }
+.browser { overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: var(--card); box-shadow: var(--shadow); }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px 14px; }
+.search { display: flex; align-items: center; gap: 9px; flex: 1 1 320px; max-width: 470px; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--soft); color: var(--muted); transition: border-color .15s ease, box-shadow .15s ease; }
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.search svg { width: 18px; height: 18px; flex: none; }
+.search input { width: 100%; min-width: 0; border: 0; outline: 0; padding: 0; background: transparent; color: var(--text); font-size: 14px; }
+.search input::placeholder { color: var(--faint); }
+.sortwrap { display: flex; align-items: center; gap: 8px; flex: none; color: var(--muted); font-size: 12px; font-weight: 600; }
+.sortwrap select { height: 40px; border: 1px solid var(--line); border-radius: 11px; padding: 0 28px 0 11px; background-color: var(--card); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; }
+.flip { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 11px; background: var(--card); color: var(--muted); cursor: pointer; transition: border-color .15s ease, color .15s ease, transform .15s ease; }
+.flip:hover { border-color: var(--line-strong); color: var(--text); }
+.flip svg { width: 18px; height: 18px; transition: transform .18s ease; }
+.flip.desc svg { transform: rotate(180deg); }
+.thead, .file-row { display: grid; grid-template-columns: minmax(0, 1fr) 156px 104px 44px; align-items: center; column-gap: 12px; }
+.thead { min-height: 36px; padding: 0 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--soft); color: var(--faint); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.thead span:nth-child(2) { text-align: left; }
+.thead span:nth-child(3) { text-align: right; }
+.file-list { padding: 6px 8px 8px; }
+.file-row { min-height: 69px; padding: 8px 12px; border-radius: 15px; transition: background .14s ease; }
+.file-row:hover, .file-row:focus-within { background: var(--hover); }
+.file-main { display: flex; align-items: center; gap: 13px; min-width: 0; height: 100%; border-radius: 10px; }
+.file-icon { width: 43px; height: 43px; border-radius: 13px; display: grid; place-items: center; flex: none; color: #6e7a72; background: rgba(110, 122, 114, .13); }
+.file-icon svg { width: 22px; height: 22px; }
+.kind-folder .file-icon { color: #dd7a37; background: rgba(221, 122, 55, .14); }
+.kind-image .file-icon { color: #1e9d86; background: rgba(30, 157, 134, .14); }
+.kind-video .file-icon { color: #e45e45; background: rgba(228, 94, 69, .14); }
+.kind-audio .file-icon { color: #9868d4; background: rgba(152, 104, 212, .14); }
+.kind-pdf .file-icon { color: #df5353; background: rgba(223, 83, 83, .14); }
+.kind-doc .file-icon { color: #3d78d6; background: rgba(61, 120, 214, .14); }
+.kind-sheet .file-icon { color: #249767; background: rgba(36, 151, 103, .14); }
+.kind-slide .file-icon { color: #d97732; background: rgba(217, 119, 50, .14); }
+.kind-archive .file-icon { color: #aa812f; background: rgba(170, 129, 47, .15); }
+.kind-code .file-icon { color: #27889d; background: rgba(39, 136, 157, .15); }
+.kind-text .file-icon { color: #70857a; background: rgba(112, 133, 122, .14); }
+.kind-exe .file-icon { color: #65778d; background: rgba(101, 119, 141, .15); }
+.file-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 650; letter-spacing: -.005em; color: var(--text); }
+.file-mobile-meta { display: none; color: var(--muted); font-size: 12px; }
+.file-mtime, .file-size { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.file-size { text-align: right; }
+.file-action { display: flex; justify-content: flex-end; }
+.icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: var(--faint); transition: background .15s ease, color .15s ease, transform .15s ease; }
+.icon-btn:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); transform: translateY(-1px); }
+.icon-btn svg { width: 18px; height: 18px; }
+.empty { padding: 58px 24px 64px; text-align: center; color: var(--muted); }
+.empty-mark { width: 58px; height: 58px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 18px; background: var(--soft); color: var(--faint); }
+.empty-mark svg { width: 27px; height: 27px; }
+.empty strong { display: block; margin-bottom: 5px; color: var(--text); font-size: 16px; }
+.empty p { margin: 0; font-size: 13px; }
+.empty button { margin-top: 15px; padding: 8px 15px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--text); font-size: 13px; font-weight: 650; cursor: pointer; }
+.empty button:hover { border-color: var(--accent); color: var(--accent); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 22px 4px 0; color: var(--muted); font-size: 12px; }
+footer .lock { display: inline-flex; align-items: center; gap: 6px; }
+footer svg { width: 14px; height: 14px; }
+@media (max-width: 740px) {
+  .page { padding: 20px 14px 26px; }
+  .brandmark { width: 36px; height: 36px; border-radius: 11px; }
+  .brandtext strong { font-size: 20px; }
+  .brandtext span { font-size: 8px; }
+  .badge { padding: 6px 10px; font-size: 11px; }
+  .hero { padding: 29px 3px 19px; }
+  .heading-row { align-items: flex-start; gap: 10px; }
+  .up { padding: 8px; margin-top: 4px; }
+  .up span { display: none; }
+  .browser { border-radius: 21px; }
+  .toolbar { padding: 13px 13px 11px; gap: 9px; flex-wrap: wrap; }
+  .search { flex-basis: 100%; max-width: none; height: 43px; }
+  .sortwrap { width: 100%; }
+  .sortwrap label { display: none; }
+  .sortwrap select { flex: 1; height: 38px; }
+  .flip { height: 38px; width: 38px; }
+  .thead { display: none; }
+  .file-list { padding: 5px 5px 6px; }
+  .file-row { grid-template-columns: minmax(0, 1fr) 40px; column-gap: 4px; padding: 8px 8px; min-height: 66px; }
+  .file-mtime, .file-size { display: none; }
+  .file-mobile-meta { display: block; }
+  .file-icon { width: 42px; height: 42px; border-radius: 12px; }
+  .file-name { font-size: 15px; }
+  .icon-btn { width: 38px; height: 38px; }
+  .empty { padding: 46px 18px 52px; }
+  footer { padding: 18px 5px 0; font-size: 11px; line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 7.3A2.3 2.3 0 0 1 5.5 5h4.2l2.1 2.2h6.7a2.3 2.3 0 0 1 2.3 2.3v7.2a2.3 2.3 0 0 1-2.3 2.3h-13a2.3 2.3 0 0 1-2.3-2.3z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.2" cy="9.2" r="1.5"/><path d="m4.5 17 4.6-4.4 3.4 3.2 3-2.6 4 3.8"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.2" width="18.4" height="13.6" rx="3.2"/><path d="m10 9.1 5 2.9-5 2.9z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6.5l10-2.1v11"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="16.2" cy="15.4" r="2.8"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 2.8h7.3l4.3 4.3v12.3a1.8 1.8 0 0 1-1.8 1.8H6.2a1.8 1.8 0 0 1-1.8-1.8V4.6a1.8 1.8 0 0 1 1.8-1.8z"/><path d="M13.5 2.8v4.5h4.3M7.6 16.8h1.8v-4.4h1.4a1.5 1.5 0 0 1 0 3H7.6M13 12.4h1.3a2.2 2.2 0 0 1 2.2 2.2 2.2 2.2 0 0 1-2.2 2.2H13z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 2.8h7.3l4.3 4.3v12.3a1.8 1.8 0 0 1-1.8 1.8H6.2a1.8 1.8 0 0 1-1.8-1.8V4.6a1.8 1.8 0 0 1 1.8-1.8z"/><path d="M13.5 2.8v4.5h4.3M8 11.5h6M8 15h6M8 18.3h3.6"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 2.8h7.3l4.3 4.3v12.3a1.8 1.8 0 0 1-1.8 1.8H6.2a1.8 1.8 0 0 1-1.8-1.8V4.6a1.8 1.8 0 0 1 1.8-1.8z"/><path d="M13.5 2.8v4.5h4.3M7.1 11.6h8.4v7.6H7.1zM7.1 15.4h8.4M11.3 11.6v7.6"/></symbol>
+    <symbol id="i-slide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M12 17v3.5M8.4 20.5h7.2M8 13l2.5-2.7 2.1 1.8 3.3-3.5"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.2 5.2 4h13.6L20 7.2M4 7.2h16v11.6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM9.5 4v4M14.5 4v4M10 13h4"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8.2 7.2-4.8 4.8 4.8 4.8M15.8 7.2l4.8 4.8-4.8 4.8M13.7 4.8l-3.4 14.4"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 2.8h7.3l4.3 4.3v12.3a1.8 1.8 0 0 1-1.8 1.8H6.2a1.8 1.8 0 0 1-1.8-1.8V4.6a1.8 1.8 0 0 1 1.8-1.8z"/><path d="M13.5 2.8v4.5h4.3M8 12h6M8 15.5h6M8 19h4"/></symbol>
+    <symbol id="i-exe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="3.2"/><path d="M8.4 9.3 12 12l-3.6 2.7M13.4 15h2.8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 2.8h7.3l4.3 4.3v12.3a1.8 1.8 0 0 1-1.8 1.8H6.2a1.8 1.8 0 0 1-1.8-1.8V4.6a1.8 1.8 0 0 1 1.8-1.8z"/><path d="M13.5 2.8v4.5h4.3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11.2M7.5 10.5l4.5 4.5 4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.3 4.3"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M4.8 15.8 8 19l3.2-3.2M16 19V5M12.8 8.2 16 5l3.2 3.2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
+    <symbol id="i-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 7.3A2.3 2.3 0 0 1 5.5 5h4.2l2.1 2.2h6.7a2.3 2.3 0 0 1 2.3 2.3v7.2a2.3 2.3 0 0 1-2.3 2.3h-13a2.3 2.3 0 0 1-2.3-2.3z"/><path d="M9 14.8h6"/></symbol>
+  </defs>
+</svg>
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="{{.RootHref}}" aria-label="渡口 · 返回共享目录">
+      <img class="brandmark" src="/.dukou/icon.png" alt="" width="40" height="40">
+      <span class="brandtext"><strong>渡口</strong><span>DUKOU · LOCAL FILE HARBOR</span></span>
+    </a>
+    <span class="badge"><span class="pulse" aria-hidden="true"></span>只读共享</span>
+  </header>
+  <main>
+    <section class="hero">
+      <nav class="crumbs" aria-label="当前位置">
+        {{range .Breadcrumbs}}
+          {{if .Current}}<span class="current" aria-current="page">{{.Name}}</span>{{else}}<a href="{{.Href}}">{{.Name}}</a>{{end}}
+          {{if not .Last}}<span class="sep" aria-hidden="true">/</span>{{end}}
+        {{end}}
+      </nav>
+      <div class="heading-row">
+        <div>
+          <h1>{{.Title}}</h1>
+          <p class="summary">
+            <span><strong>{{.DirCount}}</strong> 个文件夹</span><span class="dot" aria-hidden="true"></span>
+            <span><strong>{{.FileCount}}</strong> 个文件</span><span class="dot" aria-hidden="true"></span>
+            <span>共 <strong>{{.TotalSize}}</strong></span>
+          </p>
+        </div>
+        {{if .ParentHref}}<a class="up" href="{{.ParentHref}}" aria-label="返回上一级"><svg aria-hidden="true"><use href="#i-up"></use></svg><span>上一级</span></a>{{end}}
+      </div>
+    </section>
+    <section class="browser" aria-label="目录内容">
+      {{if .HasEntries}}
+      <div class="toolbar">
+        <label class="search">
+          <svg aria-hidden="true"><use href="#i-search"></use></svg>
+          <input id="search" type="search" placeholder="搜索这个文件夹…" autocomplete="off" spellcheck="false" aria-label="搜索这个文件夹">
+        </label>
+        <div class="sortwrap">
+          <label for="sort">排序</label>
+          <select id="sort" aria-label="排序方式">
+            <option value="name">名称</option>
+            <option value="mtime">修改时间</option>
+            <option value="size">文件大小</option>
+          </select>
+          <button class="flip" id="flip" type="button" aria-label="切换升序或降序" title="切换升序或降序"><svg aria-hidden="true"><use href="#i-sort"></use></svg></button>
+        </div>
+      </div>
+      <div class="thead" aria-hidden="true"><span>名称</span><span>修改时间</span><span>大小</span><span></span></div>
+      {{end}}
+      <div id="fileList" class="file-list" role="list">
+        {{range .Entries}}
+        <div class="file-row kind-{{.Kind}}" role="listitem" data-name="{{.NameLower}}" data-mtime="{{.ModUnix}}" data-size="{{.Size}}" data-dir="{{.IsDir}}">
+          <a class="file-main" href="{{.Href}}">
+            <span class="file-icon" aria-hidden="true"><svg><use href="#i-{{.Kind}}"></use></svg></span>
+            <span class="file-text"><span class="file-name">{{.Name}}</span><span class="file-mobile-meta">{{.ModText}} · {{.SizeText}}</span></span>
+          </a>
+          <span class="file-mtime">{{.ModText}}</span>
+          <span class="file-size">{{.SizeText}}</span>
+          <span class="file-action">
+            {{if .IsDir}}<a class="icon-btn" href="{{.Href}}" aria-label="打开文件夹 {{.Name}}"><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            {{else}}<a class="icon-btn" href="{{.DownloadHref}}" download aria-label="下载 {{.Name}}" title="下载 {{.Name}}"><svg aria-hidden="true"><use href="#i-download"></use></svg></a>{{end}}
+          </span>
+        </div>
+        {{end}}
+      </div>
+      <div id="empty" class="empty" {{if .HasEntries}}hidden{{end}}>
+        <span class="empty-mark" aria-hidden="true"><svg><use href="#i-empty"></use></svg></span>
+        <strong>这里还是空的</strong>
+        <p>往这个文件夹里放些东西，刷新页面就能看到。</p>
+      </div>
+      <div id="noResults" class="empty" hidden>
+        <span class="empty-mark" aria-hidden="true"><svg><use href="#i-search"></use></svg></span>
+        <strong>没有找到匹配的文件</strong>
+        <p>换个关键词试试，或者清除搜索查看全部内容。</p>
+        <button id="clearSearch" type="button">清除搜索</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span class="lock"><svg aria-hidden="true"><use href="#i-lock"></use></svg>文件留在这台电脑上，仅当前目录可被访问。</span>
+    <span>由渡口提供 · {{.Year}}</span>
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var list = document.getElementById("fileList");
+  if (!list) return;
+  var rows = Array.prototype.slice.call(list.children);
+  var search = document.getElementById("search");
+  var sort = document.getElementById("sort");
+  var flip = document.getElementById("flip");
+  var empty = document.getElementById("empty");
+  var noResults = document.getElementById("noResults");
+  var clear = document.getElementById("clearSearch");
+  if (!rows.length) return;
+  var desc = false;
+  var collator;
+  try { collator = new Intl.Collator(["zh-Hans-CN", "zh", "en"], {numeric: true, sensitivity: "base"}); } catch (e) { collator = null; }
+  function compareNames(a, b) {
+    if (collator) return collator.compare(a.dataset.name, b.dataset.name);
+    return a.dataset.name < b.dataset.name ? -1 : a.dataset.name > b.dataset.name ? 1 : 0;
+  }
+  function applyFilter() {
+    var q = (search.value || "").trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (row) {
+      var match = !q || row.dataset.name.indexOf(q) !== -1;
+      row.hidden = !match;
+      if (match) shown++;
+    });
+    empty.hidden = true;
+    noResults.hidden = shown !== 0;
+  }
+  function applySort() {
+    var key = sort.value;
+    var ordered = rows.slice().sort(function (a, b) {
+      var da = a.dataset.dir === "true" ? 0 : 1;
+      var db = b.dataset.dir === "true" ? 0 : 1;
+      if (da !== db) return da - db;
+      var cmp;
+      if (key === "size") cmp = Number(a.dataset.size) - Number(b.dataset.size);
+      else if (key === "mtime") cmp = Number(a.dataset.mtime) - Number(b.dataset.mtime);
+      else cmp = compareNames(a, b);
+      if (!cmp) cmp = compareNames(a, b);
+      return desc ? -cmp : cmp;
+    });
+    ordered.forEach(function (row) { list.appendChild(row); });
+    flip.classList.toggle("desc", desc);
+    flip.setAttribute("aria-label", desc ? "当前为降序，切换为升序" : "当前为升序，切换为降序");
+  }
+  search.addEventListener("input", applyFilter);
+  sort.addEventListener("change", applySort);
+  flip.addEventListener("click", function () { desc = !desc; applySort(); });
+  clear.addEventListener("click", function () { search.value = ""; applyFilter(); search.focus(); });
+  applySort();
+})();
+</script>
+</body>
+</html>

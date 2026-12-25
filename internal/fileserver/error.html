@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{.Title}} · 渡口</title>
+<link rel="icon" type="image/png" href="/.dukou/icon.png">
+<style>
+:root { color-scheme: light dark; --bg:#f3eee3; --card:#fcfaf5; --ink:#12352f; --text:#172822; --muted:#6f7a72; --line:#e4ddcf; --lime:#d9f36a; --accent:#ea663f; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0c201c; --card:#122c26; --ink:#f4efdf; --text:#f4efdf; --muted:#a9b9af; --line:#25443c; --accent:#ff7d57; } }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; background:var(--bg); color:var(--text); font-family:"Segoe UI","PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif; line-height:1.6; }
+main { width:min(540px,100%); padding:38px 34px 34px; border:1px solid var(--line); border-radius:26px; background:var(--card); box-shadow:0 24px 64px rgba(41,48,36,.10); }
+.top { display:flex; align-items:center; gap:10px; margin-bottom:32px; }
+.mark { width:42px; height:42px; border-radius:12px; display:block; object-fit:contain; }
+strong.brand { font-size:21px; letter-spacing:.08em; color:var(--ink); }
+code { display:inline-block; margin-bottom:13px; padding:3px 9px; border-radius:999px; background:rgba(234,102,63,.13); color:var(--accent); font:700 12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.06em; }
+h1 { margin:0 0 10px; color:var(--ink); font-size:30px; line-height:1.25; letter-spacing:-.025em; }
+p { margin:0; color:var(--muted); font-size:14px; }
+a { display:inline-flex; align-items:center; gap:8px; margin-top:26px; padding:10px 17px; border:1px solid var(--line); border-radius:999px; color:var(--text); font-size:13px; font-weight:700; text-decoration:none; }
+a:hover { border-color:var(--accent); color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img class="mark" src="/.dukou/icon.png" alt=""><strong class="brand">渡口</strong></div>
+  <code>{{.Status}}</code>
+  <h1>{{.Title}}</h1>
+  <p>{{.Message}}</p>
+  <a href="/">返回共享目录 <span aria-hidden="true">→</span></a>
+</main>
+</body>
+</html>
